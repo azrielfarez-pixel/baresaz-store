@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Pertama Saya</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #a7a8b2;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: #25283a;
+            padding: 25px;
+        }
+
+        header h1 {
+            color: #a78bfa;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            background: #303348;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            padding: 60px 20px;
+        }
+
+        .container h2 {
+            color: #a78bfa;
+        }
+
+        button {
+            background: #805ad5;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6b46c1;
+        }
+
+        footer {
+            background: #25283a;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>FAREZZ</h1>
+        <p>Selamat Datang di Website Saya</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+
+    <div class="container" id="home">
+        <h2>Halo, Selamat Datang!</h2>
+        <p>Ini adalah website pertama yang saya buat menggunakan HTML.</p>
+
+        <button onclick="sapa()">START</button>
+    </div>
+
+    <div class="container" id="tentang">
+        <h2>Tentang Saya</h2>
+        <p>BELAJAR MEMBUAT WEBSITE.</p>
+    </div>
+
+    <div class="container" id="kontak">
+        <h2>Kontak</h2>
+        <p>WA: +6285798526930.</p>
+    </div>
+
+    <footer>
+        <p>© FAREZ| Website Pertama Saya</p>
+    </footer>
+
+    <script>
+        function sapa() {
+            alert("ini website pertama farez.");
+        }
+    </script>
+
+</body>
+</html>
