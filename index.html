@@ -2,108 +2,499 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Pertama Saya</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAREZ MARKET</title>
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #a7a8b2;
-            color: white;
-            text-align: center;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f5f9;
+    color: #222;
+}
 
-        header {
-            background: #25283a;
-            padding: 25px;
-        }
+header {
+    background: #171923;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        header h1 {
-            color: #a78bfa;
-            letter-spacing: 3px;
-        }
+.logo {
+    color: #a78bfa;
+    font-size: 25px;
+    font-weight: bold;
+}
 
-        nav {
-            background: #303348;
-            padding: 15px;
-        }
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-        }
+nav button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
 
-        .container {
-            padding: 60px 20px;
-        }
+button {
+    cursor: pointer;
+}
 
-        .container h2 {
-            color: #a78bfa;
-        }
+.hero {
+    background: linear-gradient(120deg,#292044,#171923);
+    color: white;
+    padding: 65px 8%;
+    text-align: center;
+}
 
-        button {
-            background: #805ad5;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+.hero h1 {
+    font-size: 36px;
+    color: #c4b5fd;
+}
 
-        button:hover {
-            background: #6b46c1;
-        }
+.hero p {
+    color: #ddd;
+}
 
-        footer {
-            background: #25283a;
-            padding: 20px;
-            margin-top: 50px;
-        }
-    </style>
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 16px;
+}
+
+.price {
+    color: #7044c5;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.primary {
+    background: #805ad5;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+}
+
+.primary:hover {
+    background: #6842b4;
+}
+
+.product button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0 16px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.form-button {
+    width: 100%;
+}
+
+.hidden {
+    display: none;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+footer {
+    text-align: center;
+    background: #171923;
+    color: white;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.small-btn {
+    background: #eee;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+    header {
+        justify-content: center;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>FAREZZ</h1>
-        <p>Selamat Datang di Website Saya</p>
-    </header>
+<header>
+    <div class="logo">BARESAZ STORE</div>
 
     <nav>
-        <a href="#home">Home</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#kontak">Kontak</a>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('cart')">Keranjang 🛒</button>
+        <button onclick="showPage('login')">Login</button>
+        <button onclick="showPage('register')">Daftar</button>
     </nav>
+</header>
 
-    <div class="container" id="home">
-        <h2>Halo, Selamat Datang!</h2>
-        <p>Ini adalah website pertama yang saya buat menggunakan HTML.</p>
+<!-- HALAMAN HOME -->
+<div id="home">
 
-        <button onclick="sapa()">START</button>
+    <section class="hero">
+        <h1>Selamat Datang di BARESAZ STORE</h1>
+        <p>Belanja mudah, nyaman dan praktis.</p>
+        <button class="primary"
+        onclick="document.getElementById('produk').scrollIntoView()">
+            Belanja Sekarang
+        </button>
+    </section>
+
+    <section class="container" id="produk">
+        <h2 class="section-title">Produk Pilihan</h2>
+        <div class="products" id="productList"></div>
+    </section>
+
+</div>
+
+<!-- HALAMAN LOGIN -->
+<div id="login" class="container hidden">
+    <div class="panel">
+        <h2>Login Akun</h2>
+
+        <label>Email</label>
+        <input type="email" id="loginEmail"
+        placeholder="Masukkan email">
+
+        <label>Password</label>
+        <input type="password" id="loginPassword"
+        placeholder="Masukkan password">
+
+        <button class="primary form-button"
+        onclick="login()">Masuk</button>
+
+        <p>Belum punya akun?
+        <a href="#" onclick="showPage('register')">Daftar di sini</a>
+        </p>
+        <p id="loginMessage"></p>
     </div>
+</div>
 
-    <div class="container" id="tentang">
-        <h2>Tentang Saya</h2>
-        <p>BELAJAR MEMBUAT WEBSITE.</p>
+<!-- HALAMAN DAFTAR -->
+<div id="register" class="container hidden">
+    <div class="panel">
+        <h2>Buat Akun Baru</h2>
+
+        <label>Nama lengkap</label>
+        <input type="text" id="regName"
+        placeholder="Nama Anda">
+
+        <label>Email</label>
+        <input type="email" id="regEmail"
+        placeholder="Email Anda">
+
+        <label>Password</label>
+        <input type="password" id="regPassword"
+        placeholder="Minimal 6 karakter">
+
+        <button class="primary form-button"
+        onclick="register()">Daftar Sekarang</button>
+
+        <p>Sudah punya akun?
+        <a href="#" onclick="showPage('login')">Login</a>
+        </p>
+
+        <p id="registerMessage"></p>
     </div>
+</div>
 
-    <div class="container" id="kontak">
-        <h2>Kontak</h2>
-        <p>WA: +6285798526930.</p>
+<!-- HALAMAN KERANJANG -->
+<div id="cart" class="container hidden">
+    <div class="panel">
+        <h2>Keranjang Belanja 🛒</h2>
+
+        <div id="cartItems"></div>
+
+        <h3 id="total">Total: Rp0</h3>
+
+        <button class="primary"
+        onclick="checkout()">Checkout</button>
     </div>
+</div>
 
-    <footer>
-        <p>© FAREZ| Website Pertama Saya</p>
-    </footer>
+<footer>
+    <p>© 2026 BARESAZ STORE</p>
+    <p>Belanja mudah dan nyaman.</p>
+</footer>
 
-    <script>
-        function sapa() {
-            alert("ini website pertama farez.");
-        }
-    </script>
+<script>
+
+// DATA PRODUK
+const products = [
+    {
+        id: 1,
+        name: "Sepatu Casual",
+        price: 150000,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+    },
+    {
+        id: 2,
+        name: "Jam Tangan",
+        price: 200000,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    },
+    {
+        id: 3,
+        name: "Tas Fashion",
+        price: 125000,
+        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"
+    },
+    {
+        id: 4,
+        name: "Headphone",
+        price: 175000,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+    }
+];
+
+// FORMAT RUPIAH
+function rupiah(number) {
+    return "Rp" + number.toLocaleString("id-ID");
+}
+
+// MENAMPILKAN PRODUK
+function displayProducts() {
+    const list = document.getElementById("productList");
+
+    list.innerHTML = products.map(p => `
+        <div class="product">
+            <img src="${p.image}" alt="${p.name}">
+            <div class="product-info">
+                <h3>${p.name}</h3>
+                <p class="price">${rupiah(p.price)}</p>
+                <button class="primary"
+                onclick="addCart(${p.id})">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+// PINDAH HALAMAN
+function showPage(page) {
+    ["home","login","register","cart"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    if (page === "cart") {
+        displayCart();
+    }
+
+    window.scrollTo(0,0);
+}
+
+// DATA KERANJANG
+let cartData = JSON.parse(
+    localStorage.getItem("cartData") || "[]"
+);
+
+function addCart(id) {
+    const product = products.find(p => p.id === id);
+    cartData.push(product);
+
+    localStorage.setItem("cartData",
+        JSON.stringify(cartData));
+
+    alert(product.name + " berhasil ditambahkan!");
+}
+
+// MENAMPILKAN KERANJANG
+function displayCart() {
+    const area = document.getElementById("cartItems");
+
+    if (cartData.length === 0) {
+        area.innerHTML = "<p>Keranjang masih kosong.</p>";
+    } else {
+        area.innerHTML = cartData.map((p,index) => `
+            <div class="cart-item">
+                <span>${p.name} - ${rupiah(p.price)}</span>
+                <button class="small-btn"
+                onclick="removeCart(${index})">Hapus</button>
+            </div>
+        `).join("");
+    }
+
+    const total = cartData.reduce(
+        (sum,p) => sum + p.price,0
+    );
+
+    document.getElementById("total").innerText =
+        "Total: " + rupiah(total);
+}
+
+// HAPUS BARANG
+function removeCart(index) {
+    cartData.splice(index,1);
+
+    localStorage.setItem("cartData",
+        JSON.stringify(cartData));
+
+    displayCart();
+}
+
+// DATA AKUN DEMO
+// JANGAN GUNAKAN PASSWORD ASLI!
+function getUsers() {
+    return JSON.parse(
+        localStorage.getItem("demoUsers") || "[]"
+    );
+}
+
+// PENDAFTARAN
+function register() {
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const password = document.getElementById("regPassword").value;
+
+    const message = document.getElementById("registerMessage");
+
+    if (!name || !email || password.length < 6) {
+        message.innerText =
+            "Isi semua data. Password minimal 6 karakter.";
+        return;
+    }
+
+    let users = getUsers();
+
+    if (users.some(u => u.email === email)) {
+        message.innerText = "Email sudah terdaftar.";
+        return;
+    }
+
+    users.push({name,email,password});
+
+    localStorage.setItem("demoUsers",
+        JSON.stringify(users));
+
+    message.innerText = "Pendaftaran berhasil! Silakan login.";
+
+    document.getElementById("regName").value = "";
+    document.getElementById("regEmail").value = "";
+    document.getElementById("regPassword").value = "";
+}
+
+// LOGIN
+function login() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const users = getUsers();
+
+    const user = users.find(
+        u => u.email === email && u.password === password
+    );
+
+    const message = document.getElementById("loginMessage");
+
+    if (user) {
+        sessionStorage.setItem("currentUser", user.name);
+        message.innerText = "Login berhasil! Selamat datang " + user.name;
+    } else {
+        message.innerText = "Email atau password salah.";
+    }
+}
+
+// CHECKOUT DEMO
+function checkout() {
+    const user = sessionStorage.getItem("currentUser");
+
+    if (!user) {
+        alert("Silakan login terlebih dahulu.");
+        showPage("login");
+        return;
+    }
+
+    if (cartData.length === 0) {
+        alert("Keranjang masih kosong.");
+        return;
+    }
+
+    alert("Terima kasih " + user +
+        "! Checkout demo berhasil.");
+
+    cartData = [];
+
+    localStorage.setItem("cartData",
+        JSON.stringify(cartData));
+
+    displayCart();
+}
+
+// JALANKAN WEBSITE
+displayProducts();
+
+</script>
 
 </body>
 </html>
